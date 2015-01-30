@@ -2,7 +2,7 @@
 
 [[Core Concepts]]
 
-[[Example: Video Encoding]]
+[[Example - Video Encoding]]
 
 [[Writing Task Orchestrations]]
 
