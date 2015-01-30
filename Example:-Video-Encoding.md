@@ -2,7 +2,7 @@ Assume that user wants to build a code orchestration that will encode a video an
 
 To implement this using the Service Bus Durable Task Framework, the user will write two Task Activities for encoding a video and sending email and one Task Orchestration that orchestrates between these two. 
 
-```
+```c#
 public class EncodeVideoOrchestration : TaskOrchestration<string, string>
 {
     public override async Task<string> RunTask(OrchestrationContext context, string input)
