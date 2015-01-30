@@ -44,7 +44,8 @@ The user code above (EncodeVideoOrchestration, EncodeActivity and EmailActivity)
 This is how users can load these orchestration and activity classes in a worker and start processing requests to create new orchestration instances.
 
 ```c#
-string serviceBusConnString = "Endpoint=sb://<namespace>.servicebus.windows.net/;SharedSecretIssuer=[issuer];SharedSecretValue=[value]";
+string serviceBusConnString = 
+  "Endpoint=sb://<namespace>.servicebus.windows.net/;SharedSecretIssuer=[issuer];SharedSecretValue=[value]";
 
 TaskHubWorker hubWorker = new TaskHubWorker("myvideohub", serviceBusConnString)
     .AddTaskOrchestrations(typeof (EncodeVideoOrchestration))
