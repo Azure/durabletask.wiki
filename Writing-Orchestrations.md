@@ -5,9 +5,9 @@ Every time new work needs to be processed by an orchestration (e.g. a Task Activ
 With this in mind here are the constraints of the type of code we can write within a TaskOrchestration:
 
 * Code must be deterministic since it is going to be replayed multiple times, it must yield the same result every time. E.g. there cannot be any direct calls to get the current date/time, random numbers, Guids or remote service invocations etc. 
-** There is a helper API on the OrchestrationContext object passed to the TaskOrchestration.RunTask() method that provides a deterministic way to get the current date/time. This should be used instead of System.DateTime.
-** Users can make the non-deterministic operations deterministic by wrapping them within TaskActivities. E.g. GenerateGuidActivity, GenerateRandomNumberActivity etc. Since Task Activity results are replayed by the framework, the non-deterministic value will be generated once on first execution and then on subsequent executions the same value will be replayed.
-** In the future, other helper APIs will also be added to the OrchestrationContext.
+ * There is a helper API on the OrchestrationContext object passed to the TaskOrchestration.RunTask() method that provides a deterministic way to get the current date/time. This should be used instead of System.DateTime.
+ * Users can make the non-deterministic operations deterministic by wrapping them within TaskActivities. E.g. GenerateGuidActivity, GenerateRandomNumberActivity etc. Since Task Activity results are replayed by the framework, the non-deterministic value will be generated once on first execution and then on subsequent executions the same value will be replayed.
+ * In the future, other helper APIs will also be added to the OrchestrationContext.
 * Code should be non-blocking i.e. no thread sleep or Task.WaitXXX() methods. The framework provides helper methods to setup async timers which should be used instead.
 * The execution history of an orchestration has a record of all scheduled task activities and their results. This history is also bounded by size limitations of Service Bus so as a consequence, infinite loops are not possible without user-aided checkpointing (described under Generations below).
 
