@@ -5,9 +5,11 @@ To implement this using the Service Bus Durable Task Framework, the user will wr
 ```c#
 public class EncodeVideoOrchestration : TaskOrchestration<string, string>
 {
-    public override async Task<string> RunTask(OrchestrationContext context, string input)
+    public override async Task<string> RunTask(OrchestrationContext context, 
+                                                 string input)
     {
-        string encodedUrl = await context.ScheduleTask<string>(typeof (EncodeActivity), input);
+        string encodedUrl = 
+              await context.ScheduleTask<string>(typeof (EncodeActivity), input);
         await context.ScheduleTask<object>(typeof (EmailActivity), input);
         return encodedUrl;
     }
