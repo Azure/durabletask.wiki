@@ -1,7 +1,5 @@
 [[Home]]
-
 [[Core Concepts]]
-
 [[Example: Video Encoding]]
 
 [[Writing Task Orchestrations]]
