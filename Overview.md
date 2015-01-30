@@ -27,6 +27,8 @@ The alternate model for achieving consistency is by executing the business logic
 
 In the happy path, this will give us ‘eventual’ consistency. I.e. after (1) the overall system state becomes inconsistent but it will become consistent eventually after the workflow is completed. 
 However, in the unhappy path a number of things can go wrong; the node executing the pseudo-code can crash at an arbitrary point, debit from DB A can fail or credit to DB B can fail. In these cases, to maintain consistency we must ensure the following:
-a)	The debit and credit operations are idempotent i.e. re-executing the same debit or credit operation would become no-ops. 
-b)	If the executing node crashes it would restart from the last place where we did a successful durable operation (e.g. #1 or #2a above)
-From these two items, (a) can only be supplied by the debit/credit activity implementation. Item (b) can also be done via code by keeping track of the current position in some database. But this state management becomes a hassle especially when the number of durable operations grows. This is where a framework to do automatic state management would greatly simplify the experience of building a code based workflow.
+
+1. The debit and credit operations are idempotent i.e. re-executing the same debit or credit operation would become no-ops. 
+1. If the executing node crashes it would restart from the last place where we did a successful durable operation (e.g. #1 or #2a above)
+
+From these two items, (1) can only be supplied by the debit/credit activity implementation. Item (2) can also be done via code by keeping track of the current position in some database. But this state management becomes a hassle especially when the number of durable operations grows. This is where a framework to do automatic state management would greatly simplify the experience of building a code based workflow.
