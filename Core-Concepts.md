@@ -2,21 +2,21 @@ The Durable Task Framework allows users to write C# code and encapsulate it with
 
 Some core concepts of the framework are described below.
 
-# Task Hub
+## Task Hub
 
 The Task Hub is a logical container for Service Bus entities within a namespace. These entities are used by the Task Hub Worker to pass messages reliably between the code orchestrations and the activities that they are orchestrating. 
 
-# Task Activities
+## Task Activities
 
 Task Activities are pieces of code that perform specific steps of the orchestration. A Task Activity can be ‘scheduled’ from within some Task Orchestration code. This scheduling yields a plain vanilla .Net Task which can be (asynchronously) awaited on and composed with other similar Tasks to build complex orchestrations.
 
-# Task Orchestrations
+## Task Orchestrations
 Task Orchestrations schedule Task Activities and build code orchestrations around the Tasks that represent the activities. 
 
-# Task Hub Worker 
+## Task Hub Worker 
 The worker is the host for Task Orchestrations and Activities. It also contains APIs to perform CRUD operations on the Task Hub itself. 
 
-# Task Hub Client
+## Task Hub Client
 The Task Hub Client provides:
 
 - APIs for creating and managing Task Orchestration instances
