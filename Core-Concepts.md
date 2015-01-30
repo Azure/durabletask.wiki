@@ -25,3 +25,7 @@ Service Bus is used for storing the control flow state of the execution and mess
 
 
 [[images/concepts.png]]
+
+The framework provides TaskOrchestration and TaskActivity base classes which users can derive from to specify their orchestrations and activities. They can then use the TaskHub APIs to load these orchestrations and activities into the process and then start the worker which starts processing requests for creating new orchestration instances. 
+
+The TaskHubClient APIs are used to create new orchestration instances, query for existing instances and then terminate those instances if required.
