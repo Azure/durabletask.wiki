@@ -6,8 +6,6 @@
 [[Orchestration Instance Management]]
 [[Error Handling & Compensation]]
 [[Task Hub Management]]
-[[Versioning]]
-[[Instance Queries]]
 [[Feature: Automatic Retries]]
 [[Feature: Durable Timers]]
 [[Feature: Eternal Orchestrations (aka infinite loops)]]
