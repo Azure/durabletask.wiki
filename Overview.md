@@ -14,10 +14,12 @@ The framework itself is very light weight and only requires an Azure Service Bus
 # Problem Statement
 
 Many scenarios involve updating state or executing actions in multiple places in a transactional manner. E.g. debiting some amount of money from some account in database A and crediting it to some other account in database B needs to be done atomically. This consistency can be achieved by using a distributed transaction where this transaction would span the debit & credit operations against database A and B respectively. 
+
 However, for strict consistency, transactions imply locks and locks are detrimental for scale as subsequent operations that require the same lock would be blocked until the lock is released. This becomes a big scale bottleneck for cloud services which are designed to be highly available as well as consistent. Furthermore, even if we decided that we could take the hit of a distributed transaction, we’d find that almost none of the cloud services actually supported distributed transactions (or even simple locking for that matter).
+
 The alternate model for achieving consistency is by executing the business logic for debit and credit within a durable workflow. In this case the workflow will do something like this in pseudo-code:
-1)	debit from some account in DB A
-2)	if the debit was successful then:
+1. debit from some account in DB A
+2. if the debit was successful then:
 a.	credit to some account in DB B
 b.	if the above failed then keep retrying until some threshold
 c.	if the credit still failed then undo the debit from DB A as well and send notification email
