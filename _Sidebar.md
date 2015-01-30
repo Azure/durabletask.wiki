@@ -18,14 +18,14 @@
 
 [[Instance Queries]]
 
-[[Feature: Automatic Retries]]
+[[Feature - Automatic Retries]]
 
-[[Feature: Durable Timers]]
+[[Feature - Durable Timers]]
 
-[[Feature: Eternal Orchestrations (aka infinite loops)]]
+[[Feature - Eternal Orchestrations (aka infinite loops)]]
 
-[[Feature: Waiting on External Events (Human Interaction)]]
+[[Feature - Waiting on External Events (Human Interaction)]]
 
-[[Feature: Sub orchestrations (aka nested orchestrations)]]
+[[Feature - Sub orchestrations (aka nested orchestrations)]]
 
 [[Framework Diagnostics]]
