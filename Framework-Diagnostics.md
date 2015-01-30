@@ -8,13 +8,13 @@ Here is a snippet of an app.config file that shows how to load the console trace
   <system.diagnostics>
     <trace autoflush="true"/>
     <sources>
-      <source name="Microsoft.ServiceBus.Orchestration"
+      <source name="DurableTask"
               switchName="traceSwitch"
               switchType="System.Diagnostics.SourceSwitch" >
         <listeners>
           <clear/>
           <add name="configConsoleListener" 
-            type=" Microsoft.ServiceBus.DurableTask.Tracing.OrchestrationConsoleTraceListener,  Microsoft.ServiceBus.DurableTask"
+            type=" DurableTask.Tracing.OrchestrationConsoleTraceListener, DurableTask"
                traceOutputOptions="DateTime" />
         </listeners>
       </source>
