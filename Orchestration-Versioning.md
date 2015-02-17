@@ -11,8 +11,10 @@ When you are using an orchestration for scheduling and workflow management, you 
 There is a process for handling these challenges, and here is the outline.
 
 ## Process outline
-1. When we schedule orchestrations, we refer to them not by class name, but by string name and version. This will allow us to treat two different orchestration classes as two different versions of the same orchestration.
-2. When we update orchestrations and/or activities, we deploy both the old and the new code to our workers. This is required to let the previously-started orchestrations run to completion and then gracefully switch over to the new version at run time.
+1. When we schedule orchestrations, we refer to them not by class name, but by string name and version. This will allow us to treat two different orchestration classes as two different versions of the same orchestration.   
+
+2. When we update orchestrations and/or activities, we deploy both the old and the new code to our workers. This is required to let the previously-started orchestrations run to completion and then gracefully switch over to the new version at run time.   
+
 3. We register both the old and the new orchestration classes in the Worker under the same name, but different versions. I will cover this in the examples, but the idea is that we use an ObjectCreator factory-like class.
 4. The old orchestration code is modified slightly: the ContinueAsNew method (which starts a new generation) is now provided with the new version. For example, when you first had the orchestration of version "1", you could have something like this in your code:  
 
@@ -23,7 +25,8 @@ There is a process for handling these challenges, and here is the outline.
     `Context.ContinueAsNew("2", input);`  
 So, when the old orchestration finishes, it will re-schedule itself with a new version.
 In practice, I do not recommend changing the code directly; instead, we should have a file with constants that we can then use in our code. Of course we must re-build the orchestration code so that it gets the new value of the constant, or use a property instead.
-5. Clients shall be updated to schedule the new version of an orchestration (for consistency purposes)     
+5. Clients shall be updated to schedule the new version of an orchestration (for consistency purposes)   
+  
 6. To stop and delete an orchestration, the same process is used as for updating, except that the new version is a no-op orchestration which exits immediately. During the next deployment, both versions can be safely deleted.
 
 ## Code
@@ -44,7 +47,7 @@ We first create two `ObjectCreator` subtypes “`TaskHubObjectCreator<TaskOrches
         `return new InfiniteDemoOrchestrationV1();`
     `});`
 
-`var InfiniteV1 = new TaskHubObjectCreator<TaskOrchestration>("Infinite", "2",`
+`var InfiniteV2 = new TaskHubObjectCreator<TaskOrchestration>("Infinite", "2",`
     `() =>`
     `{`
         `return new InfiniteDemoOrchestrationV2();`
@@ -53,7 +56,7 @@ We first create two `ObjectCreator` subtypes “`TaskHubObjectCreator<TaskOrches
 I will provide the definition for TaskHubObjectCreator class below.
 Then, we put the instances into an array:   
 
-`var InfiniteOrchestrations = new[] {InfiniteV1, InfiniteV1};`    
+`var InfiniteOrchestrations = new[] {InfiniteV1, InfiniteV2};`    
 
 And finally, we use the TaskHubWorker AddTaskOrchestrations overload that accepts a list of ObjectCreator instances:   
 
