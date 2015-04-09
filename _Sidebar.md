@@ -28,4 +28,8 @@
 
 [[Feature - Sub orchestrations (aka nested orchestrations)]]
 
+[[Feature - OrchestrationTestHost]]
+
+[[Feature - DebugTestHost]]
+
 [[Framework Diagnostics]]
