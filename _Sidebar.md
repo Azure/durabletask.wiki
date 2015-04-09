@@ -28,8 +28,8 @@
 
 [[Feature - Sub orchestrations (aka nested orchestrations)]]
 
-[[Feature - OrchestrationTestHost]]
+[[Unit Testing with OrchestrationTestHost]]
 
-[[Feature - DebugTestHost]]
+[[Time Travel Debugging with DebugTestHost]]
 
 [[Framework Diagnostics]]
