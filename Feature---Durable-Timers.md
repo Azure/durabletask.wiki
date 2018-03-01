@@ -43,7 +43,7 @@ public class GetQuoteOrchestration : TaskOrchestration<string, string>
         Task timer = context.CreateTimer(
             context.CurrentUtcDateTime.Add(TimeSpan.FromSeconds(5)), "timer1");
         Task getQuote = context.ScheduleTask<object>(typeof(GetQuote));
-        Task winner = Task.WhenAny(timer, getQuote);
+        Task winner = await Task.WhenAny(timer, getQuote);
         if (timer.IsCompleted)
         {
             // request timed out, do some compensating action
