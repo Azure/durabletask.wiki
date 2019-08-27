@@ -10,7 +10,7 @@
 
 [[Orchestration Instance Management]]
 
-[[Error Handling & Compensation]]
+[Error Handling & Compensation](https://github.com/Azure/durabletask/wiki/Error-Handling-&-Compensation)
 
 [[Task Hub Management]]
 
