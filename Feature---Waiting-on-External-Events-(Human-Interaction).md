@@ -23,9 +23,8 @@ To trigger the event from the outside, the user can call the TaskHubClient.Raise
 
 ```c#
 TaskHubClient client = new TaskHubClient("test", serviceBusConnString);
-OrchestrationInstance instance = client.CreateOrchestrationInstance(typeof (EncodeVideoOrchestration), 
-                        "http://<azurebloblocation>/MyVideo.mpg");
-
+OrchestrationInstance instance = client.CreateOrchestrationInstance(typeof (GetQuoteOrchestration), 
+                        "quote"
 client.RaiseEvent(instance, "dummyEvent", "dummyData");
 ```
 
