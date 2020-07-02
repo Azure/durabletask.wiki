@@ -1,6 +1,6 @@
-As mentioned above, the framework replays the execution history to recreate program state for the user’s TaskOrchestration instance. This history is bounded by size so it is not possible to have TaskOrchestrations with infinite loops. 
+As mentioned in [[Writing Task Orchestrations]], the framework replays the execution history to recreate program state for the user’s `TaskOrchestration` instance. This history is bounded by size so it is not possible to have `TaskOrchestration` classes with infinite loops. 
 
-Using the generation feature, users can ‘checkpoint’ the orchestration instance and create a new one. 
+Using the generation feature, users can "checkpoint" the orchestration instance and create a new one. 
 
 ```c#
 public class CronOrchestration : TaskOrchestration<string, int>
