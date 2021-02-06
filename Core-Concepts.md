@@ -4,7 +4,7 @@ The Task Hub is a logical container for Service Bus entities within a namespace.
 
 ### Task Activities
 
-Task Activities are pieces of code that perform specific steps of the orchestration. A Task Activity can be ‘scheduled’ from within some Task Orchestration code. This scheduling yields a plain vanilla .Net Task which can be (asynchronously) awaited on and composed with other similar Tasks to build complex orchestrations.
+Task Activities are pieces of code that perform specific steps of the orchestration. A Task Activity can be ‘scheduled’ from within some Task Orchestration code. This scheduling yields a plain vanilla .NET Task which can be (asynchronously) awaited on and composed with other similar Tasks to build complex orchestrations.
 
 ### Task Orchestrations
 
