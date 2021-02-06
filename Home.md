@@ -1,7 +1,7 @@
 
 # Overview
 
-The Durable Task Framework provides developers a means to write code orchestrations in C# using the .Net Task framework and the async/await keywords added in .Net 4.5.
+The Durable Task Framework provides developers a means to write code orchestrations in C# using the .NET Task framework and the async/await keywords added in .NET 4.5.
 
 Here are the key features of the durable task framework:
 * Definition of code orchestrations in simple C# code
