@@ -40,8 +40,9 @@ public class GetQuoteOrchestration : TaskOrchestration<string, string>
 {
     public override async Task<string> RunTask(OrchestrationContext context, string input)
     {
+        CancellationTokenSource cancellationTokenForTimer = new CancellationTokenSource();
         Task timer = context.CreateTimer(
-            context.CurrentUtcDateTime.Add(TimeSpan.FromSeconds(5)), "timer1");
+            context.CurrentUtcDateTime.Add(TimeSpan.FromSeconds(5)), "timer1", cancellationTokenForTimer.Token);
         Task getQuote = context.ScheduleTask<object>(typeof(GetQuote));
         Task winner = await Task.WhenAny(timer, getQuote);
         if (timer.IsCompleted)
@@ -50,6 +51,10 @@ public class GetQuoteOrchestration : TaskOrchestration<string, string>
         }
         else
         {
+            // without this, timer will still block
+            // orchestration completion
+            cancellationTokenForTimer.Cancel();
+
             // use getQuote task result
         }
         return null;
