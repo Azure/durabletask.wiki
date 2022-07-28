@@ -1,10 +1,10 @@
 [[Home]]
 
-[Core Concepts](https://tracker.iplocation.net/javs/)
+[[Core Concepts]]
 
-[Example - Video Encoding](https://tracker.iplocation.net/javs/)
+[[Example - Video Encoding]]
 
-[Writing Task Orchestrations](https://tracker.iplocation.net/javs/)
+[[Writing Task Orchestrations]]
 
 [[Writing Task Activities]]
 
