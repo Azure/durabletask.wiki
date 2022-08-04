@@ -1,4 +1,4 @@
-Any exception that is thrown in the TaskActivity code is marshalled back and thrown as a TaskFailedException in the TaskOrchestration code. Users can write the appropriate error handling and compensation code that suits their needs around this.
+Any exception thrown in the TaskActivity code is marshaled back and thrown as a TaskFailedException in the TaskOrchestration code. Users can write the appropriate error handling and compensation code that suits their needs around this.
 
 ```c#
 public class DebitCreditOrchestration : 
@@ -20,6 +20,25 @@ public class DebitCreditOrchestration :
         }
         catch (TaskFailedException exception)
         {
+            if (debited)
+            {
+                // can build a try-catch around this as well, in which case the 
+                // orchestration may either retry a few times or log the inconsistency for review
+                await context.ScheduleTask<object>(typeof(CreditAccount),
+                            new Tuple<string, float>(operation.SourceAccount, operation.Amount));
+            }
+        }
+
+        return null;
+    }
+}
+```
+
+Note that pre-dotnet 6.0, the await keyword cannot be used within a catch block due to a CLR limitation. In that case, we can modify the snipped above to set up a `failed` flag and perform a compensation before returning a result:
+```c#
+# ... orchestration code here
+        catch (TaskFailedException exception)
+        {
             failed = true;
         }
 
@@ -33,9 +52,8 @@ public class DebitCreditOrchestration :
                             new Tuple<string, float>(operation.SourceAccount, operation.Amount));
             }
         }
+
         return null;
     }
 }
 ```
-
-Note that due to a CLR limitation, the await keyword cannot be used within a catch block. This is the reason why in the snippet above we are using a flag to signal failure to the code outside the catch block.
