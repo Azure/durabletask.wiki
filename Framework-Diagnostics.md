@@ -1,3 +1,5 @@
+> **IMPORTANT**: This information is outdated and only applies to the deprecated v1 version of the Durable Task Framework. For all recent versions, see the information [here](https://github.com/Azure/durabletask/tree/main/src/DurableTask.Core/Logging#readme).
+
 All components of the framework log to the TraceSource “DurableTask”. Listeners can be attached to this trace source to get the framework traces.
 
 The framework ships with a TraceListener that logs to the Console and Debug streams. The class name of the listener is DurableTask.Tracing.OrchestrationConsoleTraceListener. 
